@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>云养小狗 - 虚拟宠物伴侣</title>
+    <title>这是你的小狗~</title>
     <style>
         * {
             margin: 0;
@@ -322,10 +322,10 @@
 <div class="pet-card">
     <div class="status-bar">
         <div class="mood-area">
-            <div class="mood-kaomoji" id="moodKaomoji">(◕‿◕✿)</div>
+            <div class="mood-kaomoji" id="moodKaomoji">૮₍ ˊᗜˋ₎ა </div>
             <div class="stats-numbers">
-                <span>❤️ 心情 <span id="moodValue">80</span></span>
-                <span>🍖 饱食 <span id="hungerValue">80</span></span>
+                <span> 心情 <span id="moodValue">80</span></span>
+                <span> 饱食 <span id="hungerValue">80</span></span>
             </div>
         </div>
         <button class="theme-toggle" id="themeToggleBtn" aria-label="夜间模式">🌙</button>
@@ -341,19 +341,19 @@
 
     <!-- 主操作按钮 -->
     <div class="action-buttons">
-        <button class="action-btn" id="feedBtn">🍖 喂食</button>
-        <button class="action-btn" id="bathBtn">🛁 洗澡</button>
-        <button class="action-btn" id="playBtn">🎾 游戏</button>
+        <button class="action-btn" id="feedBtn">喂食</button>
+        <button class="action-btn" id="bathBtn">洗澡</button>
+        <button class="action-btn" id="playBtn">游戏</button>
         <button class="action-btn" id="detailBtn">📋 详情</button>
     </div>
 
     <!-- 辅助功能：导入图片 + 夜间提示 -->
     <div class="special-actions">
         <label class="sec-btn file-label">
-            📸 导入小狗图片
+            导入小狗图片
             <input type="file" id="uploadImage" accept="image/*">
         </label>
-        <button class="sec-btn" id="resetGameBtn">✨ 重置状态</button>
+        <button class="sec-btn" id="resetGameBtn">重置状态</button>
     </div>
     <footer>💡 点击小狗摸摸头 · 状态会随时间变化 · 自动存档</footer>
 </div>
@@ -406,7 +406,7 @@
         if (mood <= 20) return moodKaomojiSpan.innerText = '(;´༎ຶД༎ຶ`)';
         if (mood <= 40) return moodKaomojiSpan.innerText = '( ｡•́︿•̀｡ )';
         if (mood <= 60) return moodKaomojiSpan.innerText = '(´-ω-`)';
-        if (mood <= 80) return moodKaomojiSpan.innerText = '(ᵔᴥᵔ)';
+        if (mood <= 80) return moodKaomojiSpan.innerText = '<(ˆ▽ˆ<)';
         return moodKaomojiSpan.innerText = '(★ω★)✨';
     }
 
@@ -435,11 +435,11 @@
         const mood = petData.mood;
         const hunger = petData.hunger;
         if (hunger < 25) {
-            showSpeak('🍲 好饿呀... 想吃东西！');
+            showSpeak('🍲 好饿呀...！');
         } else if (mood < 30) {
-            showSpeak('😢 不开心... 摸摸我吧');
+            showSpeak('😢 不开心...');
         } else if (hunger > 85 && mood > 80) {
-            showSpeak('🎉 今天超开心～谢谢你！');
+            showSpeak('今天超开心～！(˶>⩊<˶)');
         } else if (mood > 70) {
             const talks = ['🌟 今天阳光真好', '🐕 摇尾巴～ 嘻嘻', '🍖 主人最好了', '🎈 一起玩吧！'];
             showSpeak(talks[Math.floor(Math.random() * talks.length)]);
@@ -494,9 +494,9 @@
             updateUI();
             // 如果心情极低提醒伤心状态
             if (petData.mood < 25 && Math.random() < 0.5) {
-                showSpeak('😭 伤心了... 快抱抱我');
+                showSpeak('伤心了... 快抱抱我');
             } else if (petData.hunger < 20) {
-                showSpeak('🍚 好饿好饿，要吃饭！');
+                showSpeak('好饿好饿，要吃饭！');
             }
             // 自动存档
             saveGameToLocal();
@@ -577,10 +577,10 @@
     // 摸小狗 (点击小狗)
     function petDog() {
         let extra = 0;
-        let msg = '🐶 汪！ 好舒服～ 谢谢你摸我！';
+        let msg = '汪汪！你的手暖暖的！';
         if (petData.mood < 35) {
             extra = 12;
-            msg = '💖 伤心被治愈了！谢谢你摸摸头～ 心情好多了✨';
+            msg = '好开心！(^▽^ )';
         } else {
             extra = 7;
         }
@@ -596,9 +596,9 @@
         let moodGain = 5;
         if (petData.hunger > 85) {
             moodGain = 2;
-            changeMoodAndHunger(moodGain, hungerGain, '喂食', '🍲 饱饱的～ 但有点撑啦！');
+            changeMoodAndHunger(moodGain, hungerGain, '喂食', '饱饱的～');
         } else {
-            changeMoodAndHunger(moodGain, hungerGain, '喂食', '🍖 美味！ 谢谢主人，吃饱饱～');
+            changeMoodAndHunger(moodGain, hungerGain, '喂食', '谢谢主人，吃饱饱～');
         }
     }
 
@@ -606,7 +606,7 @@
     function bathDog() {
         let moodUp = 14;
         if (petData.mood > 85) moodUp = 6;
-        changeMoodAndHunger(moodUp, -1, '洗澡', '🛁 洗完澡全身香喷喷！好舒服呀✨');
+        changeMoodAndHunger(moodUp, -1, '洗澡', '🛁 洗完澡全身香喷喷~');
         if (petData.hunger < 0) petData.hunger = 0;
         updateUI();
     }
@@ -616,11 +616,11 @@
         let moodUp = 13;
         let hungerCost = -6;
         if (petData.hunger < 15) {
-            showSpeak('😖 肚子好饿玩不动... 先喂我吧');
+            showSpeak('肚子好饿玩不动…想吃东西…');
             return;
         }
         if (petData.mood < 30) moodUp = 20; // 伤心时更有效
-        changeMoodAndHunger(moodUp, hungerCost, '游戏', '🎾 丢球球～ 好开心！再玩一次！');
+        changeMoodAndHunger(moodUp, hungerCost, '游戏', '丢球球～ 好开心！再玩一次！');
     }
 
     // 详情按钮展示当前状态的具体信息
@@ -645,7 +645,7 @@
             dogImage.src = imgBase64;
             petData.customImage = imgBase64;
             saveGameToLocal();
-            showSpeak('🐕 换新衣服啦！我变好看了~ ✨');
+            showSpeak('🐕 换新衣服啦！我变好看了~');
         };
         reader.readAsDataURL(file);
     }
